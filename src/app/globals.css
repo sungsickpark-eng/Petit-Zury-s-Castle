@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8fb;
+  --foreground: #5b3a52;
+
+  --color-pink: #ff8fc6;
+  --color-pink-light: #ffe3f1;
+  --color-pink-deep: #ff5fa2;
+  --color-green: #7be3b8;
+  --color-green-light: #e3fff3;
+  --color-green-deep: #38c98f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pink: var(--color-pink);
+  --color-pink-light: var(--color-pink-light);
+  --color-pink-deep: var(--color-pink-deep);
+  --color-green: var(--color-green);
+  --color-green-light: var(--color-green-light);
+  --color-green-deep: var(--color-green-deep);
+  --font-display: var(--font-jua);
+  --font-body: var(--font-gaegu);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Crect x='14.5' y='2' width='3' height='16' rx='1.2' fill='%23dfeaf5' stroke='%237be3b8' stroke-width='1'/%3E%3Crect x='12' y='17' width='8' height='3' rx='1' fill='%23ff8fc6'/%3E%3Crect x='14' y='19' width='4' height='9' rx='1.5' fill='%23ff5fa2'/%3E%3Ccircle cx='16' cy='29' r='1.6' fill='%2338c98f'/%3E%3C/g%3E%3C/svg%3E")
+      4 4,
+    auto;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-gaegu), sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-jua), sans-serif;
+}
+
+/* 반짝이는 별 배경 */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9);
+  animation: twinkle ease-in-out infinite;
+}
+
+/* 둥실둥실 떠다니는 효과 */
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-bob {
+  animation: float-bob 3s ease-in-out infinite;
+}
+
+/* 버튼 누를 때 통통 튀는 효과 */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-pop:active {
+  animation: pop 0.2s ease-in-out;
+}
+
+/* 스크롤바 꾸미기 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pink-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink);
+  border-radius: 9999px;
 }
